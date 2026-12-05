@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Form Profil Paroki - Simpan ke GitHub</title>
+<title>Form Profil Paroki - Simpan PDF ke GitHub</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   *{box-sizing:border-box;font-family:Arial,sans-serif}
   body{background:#f3efe9;margin:0;padding:15px}
@@ -22,15 +23,24 @@
   .check input{width:auto}
   .btn{background:#5C3D2E;color:#fff;border:none;padding:15px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
   #pesan{display:none;text-align:center;background:#d4edda;color:#155724;padding:15px;border-radius:10px;margin:15px;font-weight:bold}
+  .responden{background:#FFF3CD;border:2px solid #FFC107}
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="header"><h1>⛪ FORM PROFIL PAROKI</h1><p>Data akan tersimpan langsung ke GitHub</p></div>
-  <div id="pesan">✅ BERHASIL! Data sudah tersimpan di GitHub.</div>
-<form id="formParoki">
+  <div class="header"><h1>⛪ FORM PROFIL PAROKI</h1><p>Isi lalu klik SIMPAN - Akan tersimpan sebagai PDF di GitHub</p></div>
+  <div id="pesan">✅ BERHASIL! File PDF sudah tersimpan di GitHub.</div>
+<form id="formParoki" novalidate>
+
+  <div class="section responden">
+    <h2>👤 Data Responden</h2>
+    <label>Nama Responden</label><input type="text" name="nama_responden" placeholder="Contoh: Yohanes Hans">
+    <label>No. WA Responden</label><input type="tel" name="wa_responden">
+    <label>Stasi / KBG Asal</label><input type="text" name="stasi_responden">
+  </div>
+
   <div class="section"><h2>1. Cover</h2>
-    <label>Nama Paroki *</label><input type="text" name="nama_paroki" required>
+    <label>Nama Paroki</label><input type="text" name="nama_paroki">
     <label>Nama Gereja</label><input type="text" name="nama_gereja">
     <div class="row"><div><label>Keuskupan</label><input type="text" name="keuskupan"></div><div><label>Tahun Berdiri</label><input type="number" name="tahun_berdiri"></div></div>
   </div>
@@ -102,20 +112,19 @@
     <label>Email</label><input type="email" name="email">
     <label>Sosmed</label><input type="text" name="sosmed">
   </div>
-  <button class="btn" type="submit" id="btnKirim">SIMPAN KE GITHUB →</button>
+  <button class="btn" type="submit" id="btnKirim">SIMPAN SEBAGAI PDF KE GITHUB →</button>
 </form>
 </div>
 
 <script>
 const GITHUB_USER = "satuhans";
 const GITHUB_REPO = "forms";
-const GITHUB_TOKEN = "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";
+const GITHUB_TOKEN = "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";
 
 document.getElementById("formParoki").addEventListener("submit", async function(e){
   e.preventDefault();
   const btn = document.getElementById("btnKirim");
-  btn.innerText = "Menyimpan ke GitHub...";
-  btn.disabled = true;
+  btn.innerText = "Membuat PDF & Menyimpan..."; btn.disabled = true;
 
   const formData = new FormData(this);
   const data = {};
@@ -124,27 +133,87 @@ document.getElementById("formParoki").addEventListener("submit", async function(
     if(k==="seksi"||k==="sarana") data[k].push(v);
     else data[k]=v;
   }
-  data.timestamp = new Date().toISOString();
+  data.timestamp = new Date().toLocaleString("id-ID");
 
-  const fileName = `data/${Date.now()}-${(data.nama_paroki||"paroki").replace(/[^a-z0-9]/gi,"-")}.json`;
-  const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+  // --- BUAT PDF ---
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  let y = 15;
+  doc.setFontSize(16); doc.text("FORM PROFIL PAROKI", 105, y, {align:"center"}); y+=10;
+  doc.setFontSize(11);
+  const tambah = (judul, isi) => {
+    if(y > 270){ doc.addPage(); y=15; }
+    const teks = judul + ": " + (isi || "-");
+    const baris = doc.splitTextToSize(teks, 180);
+    doc.text(baris, 15, y);
+    y += baris.length * 6 + 2;
+  };
+  tambah("Tanggal Isi", data.timestamp);
+  tambah("Nama Responden", data.nama_responden);
+  tambah("WA Responden", data.wa_responden);
+  tambah("Stasi Responden", data.stasi_responden);
+  tambah("Nama Paroki", data.nama_paroki);
+  tambah("Nama Gereja", data.nama_gereja);
+  tambah("Keuskupan", data.keuskupan);
+  tambah("Tahun Berdiri", data.tahun_berdiri);
+  tambah("Pastor Paroki", data.pastor_paroki);
+  tambah("Sambutan Pastor", data.sambutan_pastor);
+  tambah("Ketua DPP", data.ketua_dpp);
+  tambah("Sambutan DPP", data.sambutan_dpp);
+  tambah("Tanggal Berdiri", data.tgl_berdiri);
+  tambah("Pendiri", data.pendiri);
+  tambah("Kongregasi", data.kongregasi);
+  tambah("Sejarah", data.sejarah);
+  tambah("Visi", data.visi);
+  tambah("Misi", data.misi);
+  tambah("Moto", data.moto);
+  tambah("Pelindung", data.pelindung);
+  tambah("Pesta Pelindung", data.pesta_pelindung);
+  tambah("Kisah Pelindung", data.kisah_pelindung);
+  tambah("Jumlah Stasi", data.jml_stasi);
+  tambah("Jumlah KBG", data.jml_kbg);
+  tambah("Daftar Stasi", data.daftar_stasi);
+  tambah("Total KK", data.total_kk);
+  tambah("Total Jiwa", data.total_jiwa);
+  tambah("Struktur Pastor", data.struktur_pastor);
+  tambah("Struktur Rekan", data.struktur_rekan);
+  tambah("Struktur Ketua", data.struktur_ketua);
+  tambah("Seksi", data.seksi.join(", "));
+  tambah("Misa Harian", data.misa_harian);
+  tambah("Misa Minggu", data.misa_minggu);
+  tambah("Kegiatan Rutin", data.kegiatan_rutin);
+  tambah("Sarana", data.sarana.join(", "));
+  tambah("Ket Sarana", data.ket_sarana);
+  tambah("Pembinaan", data.pembinaan);
+  tambah("Kegiatan Khas", data.kegiatan_khas);
+  tambah("Prestasi", data.prestasi);
+  tambah("Rencana", data.rencana);
+  tambah("Alamat", data.alamat);
+  tambah("WA", data.wa);
+  tambah("Email", data.email);
+  tambah("Sosmed", data.sosmed);
+
+  // Ambil base64 PDF
+  const pdfBase64 = doc.output("datauristring").split(",")[1];
+  const namaFile = (data.nama_responden || "Responden").replace(/[^a-z0-9]/gi,"-");
+  const fileName = `data/${Date.now()}-${namaFile}.pdf`;
 
   try {
     const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${fileName}`, {
       method: "PUT",
       headers: { "Authorization": `token ${GITHUB_TOKEN}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ message: `Data baru: ${data.nama_paroki}`, content: content })
+      body: JSON.stringify({ message: `PDF baru dari ${data.nama_responden || "Responden"}`, content: pdfBase64 })
     });
+    const hasil = await res.json();
     if(res.ok){
       document.getElementById("pesan").style.display="block";
       document.getElementById("formParoki").reset();
       window.scrollTo(0,0);
     } else {
-      alert("Gagal simpan. Cek Token & Nama Repo.");
+      alert("Gagal: " + hasil.message);
     }
   } catch(err){ alert("Gagal koneksi ke GitHub"); }
-  btn.innerText = "SIMPAN KE GITHUB →";
-  btn.disabled = false;
+  btn.innerText = "SIMPAN SEBAGAI PDF KE GITHUB →"; btn.disabled = false;
 });
 </script>
 </body>
