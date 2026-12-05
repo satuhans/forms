@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Profil Paroki - Simpan ke GitHub</title>
+<style>
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f3efe9;margin:0;padding:15px}
+  .container{max-width:750px;margin:auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+  .header{background:#5C3D2E;color:#fff;padding:30px 25px;text-align:center}
+  .header h1{margin:0;font-size:24px}
+  form{padding:20px}
+  .section{border:1px solid #e8ddd3;border-radius:12px;padding:18px;margin-bottom:18px}
+  .section h2{background:#FDEBD0;color:#5C3D2E;padding:10px 14px;border-radius:8px;font-size:17px;margin:0 0 15px}
+  label{display:block;font-weight:bold;font-size:14px;margin:14px 0 5px}
+  input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+  textarea{min-height:70px}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  .check{display:flex;flex-wrap:wrap;gap:8px}
+  .check label{font-weight:normal;background:#f7f2ec;padding:8px 12px;border-radius:20px;margin:0}
+  .check input{width:auto}
+  .btn{background:#5C3D2E;color:#fff;border:none;padding:15px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+  #pesan{display:none;text-align:center;background:#d4edda;color:#155724;padding:15px;border-radius:10px;margin:15px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>⛪ FORM PROFIL PAROKI</h1><p>Data akan tersimpan langsung ke GitHub</p></div>
+  <div id="pesan">✅ BERHASIL! Data sudah tersimpan di GitHub.</div>
+<form id="formParoki">
+  <div class="section"><h2>1. Cover</h2>
+    <label>Nama Paroki *</label><input type="text" name="nama_paroki" required>
+    <label>Nama Gereja</label><input type="text" name="nama_gereja">
+    <div class="row"><div><label>Keuskupan</label><input type="text" name="keuskupan"></div><div><label>Tahun Berdiri</label><input type="number" name="tahun_berdiri"></div></div>
+  </div>
+  <div class="section"><h2>2. Kata Pengantar</h2>
+    <label>Nama Pastor Paroki</label><input type="text" name="pastor_paroki">
+    <label>Sambutan Pastor</label><textarea name="sambutan_pastor"></textarea>
+    <label>Nama Ketua DPP</label><input type="text" name="ketua_dpp">
+    <label>Sambutan Ketua DPP</label><textarea name="sambutan_dpp"></textarea>
+  </div>
+  <div class="section"><h2>3. Sejarah</h2>
+    <label>Tanggal Berdiri</label><input type="date" name="tgl_berdiri">
+    <label>Didirikan Oleh</label><input type="text" name="pendiri">
+    <label>Kongregasi</label><input type="text" name="kongregasi">
+    <label>Cerita Singkat</label><textarea name="sejarah"></textarea>
+  </div>
+  <div class="section"><h2>4. Visi, Misi & Moto</h2>
+    <label>Visi</label><textarea name="visi"></textarea>
+    <label>Misi</label><textarea name="misi"></textarea>
+    <label>Moto</label><input type="text" name="moto">
+  </div>
+  <div class="section"><h2>5. Pelindung</h2>
+    <label>Nama Santo/a Pelindung</label><input type="text" name="pelindung">
+    <label>Pesta Pelindung</label><input type="date" name="pesta_pelindung">
+    <label>Kisah Singkat</label><textarea name="kisah_pelindung"></textarea>
+  </div>
+  <div class="section"><h2>6. Wilayah & Data Umat</h2>
+    <div class="row"><div><label>Jumlah Stasi</label><input type="number" name="jml_stasi"></div><div><label>Jumlah KBG</label><input type="number" name="jml_kbg"></div></div>
+    <label>Daftar Stasi</label><textarea name="daftar_stasi"></textarea>
+    <div class="row"><div><label>Total KK</label><input type="number" name="total_kk"></div><div><label>Total Jiwa</label><input type="number" name="total_jiwa"></div></div>
+  </div>
+  <div class="section"><h2>7. Struktur</h2>
+    <label>Pastor Paroki</label><input type="text" name="struktur_pastor">
+    <label>Pastor Rekan</label><input type="text" name="struktur_rekan">
+    <label>Ketua DPP</label><input type="text" name="struktur_ketua">
+    <label>Seksi</label>
+    <div class="check">
+      <label><input type="checkbox" name="seksi" value="Liturgi"> Liturgi</label>
+      <label><input type="checkbox" name="seksi" value="Pewartaan"> Pewartaan</label>
+      <label><input type="checkbox" name="seksi" value="OMK"> OMK</label>
+      <label><input type="checkbox" name="seksi" value="Koor"> Koor</label>
+      <label><input type="checkbox" name="seksi" value="Misdinar"> Misdinar</label>
+    </div>
+  </div>
+  <div class="section"><h2>8. Kehidupan Menggereja</h2>
+    <label>Misa Harian</label><input type="text" name="misa_harian">
+    <label>Misa Minggu</label><input type="text" name="misa_minggu">
+    <label>Kegiatan Rutin</label><textarea name="kegiatan_rutin"></textarea>
+  </div>
+  <div class="section"><h2>9. Sarana</h2>
+    <div class="check">
+      <label><input type="checkbox" name="sarana" value="Gereja"> Gereja</label>
+      <label><input type="checkbox" name="sarana" value="Pastoran"> Pastoran</label>
+      <label><input type="checkbox" name="sarana" value="Aula"> Aula</label>
+      <label><input type="checkbox" name="sarana" value="Sekolah"> Sekolah</label>
+    </div>
+    <label>Keterangan Sarana</label><textarea name="ket_sarana"></textarea>
+  </div>
+  <div class="section"><h2>10. Program</h2>
+    <label>Pembinaan Iman</label><textarea name="pembinaan"></textarea>
+    <label>Kegiatan Khas</label><textarea name="kegiatan_khas"></textarea>
+  </div>
+  <div class="section"><h2>11. Prestasi & Harapan</h2>
+    <label>Prestasi</label><textarea name="prestasi"></textarea>
+    <label>Rencana 3 Tahun</label><textarea name="rencana"></textarea>
+  </div>
+  <div class="section"><h2>12. Kontak</h2>
+    <label>Alamat</label><textarea name="alamat"></textarea>
+    <label>WA</label><input type="tel" name="wa">
+    <label>Email</label><input type="email" name="email">
+    <label>Sosmed</label><input type="text" name="sosmed">
+  </div>
+  <button class="btn" type="submit" id="btnKirim">SIMPAN KE GITHUB →</button>
+</form>
+</div>
+
+<script>
+const GITHUB_USER = "USERNAME_KAMU";
+const GITHUB_REPO = "NAMA_REPO";
+const GITHUB_TOKEN = "TOKEN_KAMU";
+
+document.getElementById("formParoki").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const btn = document.getElementById("btnKirim");
+  btn.innerText = "Menyimpan ke GitHub...";
+  btn.disabled = true;
+
+  const formData = new FormData(this);
+  const data = {};
+  data.seksi = []; data.sarana = [];
+  for (let [k,v] of formData.entries()){
+    if(k==="seksi"||k==="sarana") data[k].push(v);
+    else data[k]=v;
+  }
+  data.timestamp = new Date().toISOString();
+
+  const fileName = `data/${Date.now()}-${(data.nama_paroki||"paroki").replace(/[^a-z0-9]/gi,"-")}.json`;
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${fileName}`, {
+      method: "PUT",
+      headers: { "Authorization": `token ${GITHUB_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ message: `Data baru: ${data.nama_paroki}`, content: content })
+    });
+    if(res.ok){
+      document.getElementById("pesan").style.display="block";
+      document.getElementById("formParoki").reset();
+      window.scrollTo(0,0);
+    } else {
+      alert("Gagal simpan. Cek Token & Nama Repo.");
+    }
+  } catch(err){ alert("Gagal koneksi ke GitHub"); }
+  btn.innerText = "SIMPAN KE GITHUB →";
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
